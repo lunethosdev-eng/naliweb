@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nali · Nakama Studio</title>
+<meta name="description" content="Nali, la app de música de Nakama Studio. Lanzamiento el 24 de diciembre en Android y Web.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/nali-logo.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="lg" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="7" result="n"/>
+    <feGaussianBlur in="n" stdDeviation="2" result="nb"/>
+    <feDisplacementMap in="SourceGraphic" in2="nb" scale="26" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<div id="splash" aria-hidden="true">
+  <img class="studio logo-dark" src="assets/studio-white.png" alt="">
+  <img class="studio logo-light" src="assets/studio-black.png" alt="">
+  <img class="app" src="assets/nali-logo.png" alt="">
+  <span class="word">Nali</span>
+</div>
+
+<header class="nav glass" data-glass>
+  <a class="brand" href="#top"><img src="assets/nali-logo.png" alt="Nali"><b>Nali</b></a>
+  <nav>
+    <a href="#avisame">Aviso</a><a href="#plataformas">Plataformas</a><a href="#descargas">Descargas</a>
+    <a href="#" id="adminLink" hidden>Admin</a>
+  </nav>
+  <div class="actions">
+    <button class="icon" id="themeBtn" aria-label="Cambiar tema">◐</button>
+    <button class="pill" id="authBtn">Cuenta</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <img class="hero-logo" src="assets/nali-logo.png" alt="Nali">
+    <h1>Tu música.<br>Sin ruido.</h1>
+    <p class="sub">Nali llega el <b>24 de diciembre</b> a Android y Web.</p>
+    <div class="count" id="count" role="timer" aria-live="off">
+      <div class="glass cell" data-glass data-menu="count"><b id="cd-d">00</b><i>días</i></div>
+      <div class="glass cell" data-glass data-menu="count"><b id="cd-h">00</b><i>horas</i></div>
+      <div class="glass cell" data-glass data-menu="count"><b id="cd-m">00</b><i>min</i></div>
+      <div class="glass cell" data-glass data-menu="count"><b id="cd-s">00</b><i>seg</i></div>
+    </div>
+    <p class="live"><span class="dot"></span><b id="registered">0</b> personas registradas</p>
+    <div class="launched" id="launched"><h2>Nali ya está disponible.</h2><a class="pill big" href="#descargas">Descargar</a></div>
+  </section>
+
+  <section class="story">
+    <article class="glass card reveal" data-glass><h3>Biblioteca viva</h3><p>Todo tu catálogo, siempre a un toque. Rápido en cualquier dispositivo, incluso en equipos modestos.</p></article>
+    <article class="glass card reveal" data-glass><h3>Plugins</h3><p>Amplía Nali con plugins: descarga el zip e impórtalo desde la app o manualmente.</p></article>
+    <article class="glass card reveal" data-glass><h3>Android 8+</h3><p>Compatible con 32 y 64 bits. Elige tu arquitectura o deja que la web te recomiende una.</p></article>
+  </section>
+
+  <section id="avisame" class="block reveal">
+    <h2>Entérate primero</h2>
+    <p class="sub">Recibe un aviso cuando salga Nali y las novedades del estudio.</p>
+    <form id="notifyForm" class="glass form" data-glass>
+      <input type="email" id="nEmail" placeholder="tu@correo.com" required autocomplete="email">
+      <label><input type="checkbox" id="nPush" checked> Notificación del navegador</label>
+      <label><input type="checkbox" id="nNews" checked> Boletín de novedades</label>
+      <button class="pill big" type="submit">Avisarme</button>
+      <small id="nMsg" role="status"></small>
+    </form>
+  </section>
+
+  <section class="block reveal">
+    <h2>¿Es compatible tu dispositivo?</h2>
+    <div class="glass compat" data-glass id="compat"><b id="compatTitle">Detectando…</b><span id="compatInfo"></span></div>
+  </section>
+
+  <section id="plataformas" class="block reveal">
+    <h2>Plataformas</h2>
+    <div class="platforms">
+      <div class="glass plat" data-glass data-menu="plat" data-name="Android"><h3>Android</h3><p>24 de diciembre</p></div>
+      <div class="glass plat" data-glass data-menu="plat" data-name="Web"><h3>Web</h3><p>24 de diciembre</p></div>
+      <div class="glass plat off" data-glass data-menu="plat" data-name="Linux"><h3>Linux</h3><p>Próximamente</p></div>
+      <div class="glass plat off" data-glass data-menu="plat" data-name="Windows"><h3>Windows</h3><p>Próximamente</p></div>
+      <div class="glass plat off" data-glass data-menu="plat" data-name="iOS"><h3>iOS</h3><p>Próximamente</p></div>
+    </div>
+  </section>
+
+  <section id="descargas" class="block reveal">
+    <h2>Descargas</h2>
+    <div class="glass dl" data-glass>
+      <p id="dlStatus" class="sub">Disponible el 24 de diciembre.</p>
+      <div class="row"><select id="verSel" disabled></select></div>
+      <div class="archs" id="archs">
+        <button class="glass arch" data-glass data-menu="arch" data-arch="universal" disabled>Universal</button>
+        <button class="glass arch" data-glass data-menu="arch" data-arch="armeabi-v7a" disabled>armeabi-v7a</button>
+        <button class="glass arch" data-glass data-menu="arch" data-arch="arm64-v8a" disabled>arm64-v8a</button>
+        <button class="glass arch" data-glass data-menu="arch" data-arch="x86_64" disabled>x86_64</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block reveal">
+    <h2>Comunidad</h2>
+    <p class="sub">Eventos y giveaways de Early Access, Alpha y Beta en Discord. Para recibir acceso anticipado necesitas una cuenta registrada en esta web.</p>
+    <div class="row"><a class="pill big" id="discord" target="_blank" rel="noopener">Unirme a Discord</a><span id="betaBadge" class="badge" hidden></span></div>
+  </section>
+</main>
+
+<footer>
+  <img class="studio logo-dark" src="assets/studio-white.png" alt="Nakama Studio">
+  <img class="studio logo-light" src="assets/studio-black.png" alt="Nakama Studio">
+  <p>© 2026 Nakama Studio · Nali</p>
+</footer>
+
+<dialog id="authDlg" class="glass modal">
+  <form id="authForm" method="dialog">
+    <h3 id="authTitle">Iniciar sesión</h3>
+    <input id="aUser" placeholder="Usuario" autocomplete="username" hidden minlength="3" maxlength="24">
+    <input id="aEmail" type="email" placeholder="Correo" required autocomplete="email">
+    <input id="aPass" type="password" placeholder="Contraseña (mín. 8)" required minlength="8" autocomplete="current-password">
+    <button class="pill big" id="aSubmit" type="submit">Entrar</button>
+    <small id="aMsg" role="status"></small>
+    <button type="button" class="link" id="aSwitch">Crear cuenta</button>
+    <button type="button" class="link" id="aOut" hidden>Cerrar sesión</button>
+  </form>
+</dialog>
+
+<dialog id="adminDlg" class="glass modal wide">
+  <h3>Panel admin</h3>
+  <div id="pinStep"><input id="pin" type="password" inputmode="numeric" placeholder="PIN" autocomplete="off"><button class="pill" id="pinBtn">Verificar</button></div>
+  <div id="adminStep" hidden>
+    <div class="row"><input id="q" placeholder="ID, usuario o correo"><button class="pill" id="qBtn">Buscar</button></div>
+    <ul id="results"></ul>
+  </div>
+  <small id="adMsg" role="status"></small>
+  <button class="link" onclick="adminDlg.close()">Cerrar</button>
+</dialog>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
